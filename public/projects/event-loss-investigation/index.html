@@ -3,33 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Missing logs that weren't missing · Lucas Gundry</title>
+  <title>Missing logs that weren&#x27;t missing · Lucas Gundry</title>
   <meta name="description" content="How I investigated what looked like lost Okta security events, built a check to measure it, and retracted my own root cause when the results disproved it.">
-  <meta property="og:title" content="Missing logs that weren't missing · Lucas Gundry">
+  <meta name="author" content="Lucas Gundry">
+  <meta name="theme-color" content="#0b1a2e">
+  <link rel="canonical" href="https://lucasgundry.com/projects/event-loss-investigation/">
+  <meta property="og:title" content="Missing logs that weren&#x27;t missing · Lucas Gundry">
   <meta property="og:description" content="How I investigated what looked like lost Okta security events, built a check to measure it, and retracted my own root cause when the results disproved it.">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lucas Gundry">
+  <meta property="og:url" content="https://lucasgundry.com/projects/event-loss-investigation/">
+  <meta property="og:image" content="https://lucasgundry.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lucas Gundry, Security Engineer: AI security, automation and enterprise defense.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Missing logs that weren&#x27;t missing · Lucas Gundry">
+  <meta name="twitter:description" content="How I investigated what looked like lost Okta security events, built a check to measure it, and retracted my own root cause when the results disproved it.">
+  <meta name="twitter:image" content="https://lucasgundry.com/assets/og-image.png">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="/">Lucas Gundry<span>.</span></a>
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">LG</span><span class="brand-name">Lucas Gundry</span></a>
       <nav class="site-nav" aria-label="Main">
-        <a href="/">Home</a>
+        <a href="/experience/">Experience</a>
         <a href="/projects/" aria-current="page">Projects</a>
         <a href="/about/">About</a>
-        <a href="/contact/">Contact</a>
+        <a class="nav-cta" href="/contact/">Contact</a>
       </nav>
     </div>
   </header>
   <main id="main" class="wrap">
 <a class="back" href="/projects/">&larr; All projects</a>
-    <span class="eyebrow">Investigation</span>
+    <span class="eyebrow"><span class="tag-lab">Personal lab project</span>Investigation</span>
     <h1>Missing logs that weren't missing</h1>
     <p class="meta">Okta · Elastic Agent · Elasticsearch · Python</p>
-    <div class="shows"><p><strong>What this demonstrates:</strong> Root-cause analysis on security telemetry. I measured instead of trusting an alarming log line, built an independent check that matches every event by ID, and dropped my own conclusion when the evidence contradicted it.</p><p class="lab-note">Homelab project: a fake company, real systems, my own test traffic.</p></div>
+    <div class="shows"><p><strong>What this demonstrates:</strong> Root-cause analysis on security telemetry. I measured instead of trusting an alarming log line, built an independent check that matches every event by ID, and dropped my own conclusion when the evidence contradicted it.</p><p class="lab-note">Personal lab project, built on my own time: a fictional company, real systems and my own test traffic. Not employer work.</p></div>
 
     <h2>Problem</h2>
     <p>After I rebooted the lab, the agent that ships Okta's audit log to my SIEM logged <code>Exporting failed. Dropping data.</code> It had tried to send events while Elasticsearch was still starting.</p>
@@ -212,11 +225,21 @@ C  app.oauth2.token.grant  stored 5:01:21 PM</pre>
       <a href="/projects/okta-terraform-sigma/">&larr; Previous: Okta in Terraform</a>
       <a href="/projects/least-privilege-alerting/">Next: read-only monitoring &rarr;</a>
     </nav>
+    <aside class="article-cta" aria-label="About the author">
+      <p><strong>Lucas Gundry</strong> is a security engineer with 10+ years of combined IT and cybersecurity experience, working across detection engineering, cloud and endpoint security, identity and AI-assisted security automation.</p>
+      <p class="btn-row"><a class="btn btn-primary" href="/contact/">Contact Lucas</a><a class="btn btn-outline" href="/experience/">Professional experience</a></p>
+    </aside>
   </main>
   <footer class="site-footer">
-    <div class="wrap">
-      <span>&copy; 2026 Lucas Gundry</span>
-      <a href="mailto:lucas@lucasgundry.com">lucas@lucasgundry.com</a>
+    <div class="container footer-inner">
+      <p><strong>Lucas Gundry</strong> · Security Engineer · California</p>
+      <ul class="footer-links">
+        <li><a href="mailto:lucas@lucasgundry.com">lucas@lucasgundry.com</a></li>
+        <li><a href="https://www.linkedin.com/in/lgundry/">LinkedIn</a></li>
+        <li><a href="https://github.com/lucas-gundry">GitHub</a></li>
+        <li><a href="/experience/">Experience</a></li>
+        <li><a href="/projects/">Projects</a></li>
+      </ul>
     </div>
   </footer>
 </body>

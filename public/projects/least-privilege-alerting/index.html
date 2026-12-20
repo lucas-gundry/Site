@@ -4,32 +4,45 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Read-only monitoring and backup alerts · Lucas Gundry</title>
-  <meta name="description" content="A read-only monitoring role tested by what it's refused, and backup and log checks that email me on a failure or when they stop reporting. One alert test caught my own config mistake.">
+  <meta name="description" content="A read-only monitoring role tested by what it&#x27;s refused, and backup and log checks that email me on a failure or when they stop reporting. One alert test caught my own config mistake.">
+  <meta name="author" content="Lucas Gundry">
+  <meta name="theme-color" content="#0b1a2e">
+  <link rel="canonical" href="https://lucasgundry.com/projects/least-privilege-alerting/">
   <meta property="og:title" content="Read-only monitoring and backup alerts · Lucas Gundry">
-  <meta property="og:description" content="A read-only monitoring role tested by what it's refused, and backup and log checks that email me on a failure or when they stop reporting. One alert test caught my own config mistake.">
+  <meta property="og:description" content="A read-only monitoring role tested by what it&#x27;s refused, and backup and log checks that email me on a failure or when they stop reporting. One alert test caught my own config mistake.">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lucas Gundry">
+  <meta property="og:url" content="https://lucasgundry.com/projects/least-privilege-alerting/">
+  <meta property="og:image" content="https://lucasgundry.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lucas Gundry, Security Engineer: AI security, automation and enterprise defense.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Read-only monitoring and backup alerts · Lucas Gundry">
+  <meta name="twitter:description" content="A read-only monitoring role tested by what it&#x27;s refused, and backup and log checks that email me on a failure or when they stop reporting. One alert test caught my own config mistake.">
+  <meta name="twitter:image" content="https://lucasgundry.com/assets/og-image.png">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="/">Lucas Gundry<span>.</span></a>
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">LG</span><span class="brand-name">Lucas Gundry</span></a>
       <nav class="site-nav" aria-label="Main">
-        <a href="/">Home</a>
+        <a href="/experience/">Experience</a>
         <a href="/projects/" aria-current="page">Projects</a>
         <a href="/about/">About</a>
-        <a href="/contact/">Contact</a>
+        <a class="nav-cta" href="/contact/">Contact</a>
       </nav>
     </div>
   </header>
   <main id="main" class="wrap">
 <a class="back" href="/projects/">&larr; All projects</a>
-    <span class="eyebrow">Least privilege and monitoring</span>
+    <span class="eyebrow"><span class="tag-lab">Personal lab project</span>Least privilege and monitoring</span>
     <h1>Read-only monitoring and backup alerts</h1>
     <p class="meta">Elasticsearch roles · systemd · healthchecks.io · Python</p>
-    <div class="shows"><p><strong>What this demonstrates:</strong> Least privilege you can verify: a monitoring role tested by what it's refused, backup checks with explicit rules, and alerting that also fires when a check goes silent. One test caught my own configuration mistake.</p><p class="lab-note">Homelab project: a fake company, real systems, my own test traffic.</p></div>
+    <div class="shows"><p><strong>What this demonstrates:</strong> Least privilege you can verify: a monitoring role tested by what it's refused, backup checks with explicit rules, and alerting that also fires when a check goes silent. One test caught my own configuration mistake.</p><p class="lab-note">Personal lab project, built on my own time: a fictional company, real systems and my own test traffic. Not employer work.</p></div>
 
     <h2>Problem</h2>
     <p>My SIEM takes a snapshot every night, and Okta events come in all day. Either one could fail without anyone noticing. Before this work, nothing told me if a nightly backup failed or if events went missing.</p>
@@ -271,11 +284,21 @@ guard removed: FAILED (failures=3)</pre>
       <a href="/projects/event-loss-investigation/">&larr; Previous: missing logs</a>
       <a href="/projects/">All projects</a>
     </nav>
+    <aside class="article-cta" aria-label="About the author">
+      <p><strong>Lucas Gundry</strong> is a security engineer with 10+ years of combined IT and cybersecurity experience, working across detection engineering, cloud and endpoint security, identity and AI-assisted security automation.</p>
+      <p class="btn-row"><a class="btn btn-primary" href="/contact/">Contact Lucas</a><a class="btn btn-outline" href="/experience/">Professional experience</a></p>
+    </aside>
   </main>
   <footer class="site-footer">
-    <div class="wrap">
-      <span>&copy; 2026 Lucas Gundry</span>
-      <a href="mailto:lucas@lucasgundry.com">lucas@lucasgundry.com</a>
+    <div class="container footer-inner">
+      <p><strong>Lucas Gundry</strong> · Security Engineer · California</p>
+      <ul class="footer-links">
+        <li><a href="mailto:lucas@lucasgundry.com">lucas@lucasgundry.com</a></li>
+        <li><a href="https://www.linkedin.com/in/lgundry/">LinkedIn</a></li>
+        <li><a href="https://github.com/lucas-gundry">GitHub</a></li>
+        <li><a href="/experience/">Experience</a></li>
+        <li><a href="/projects/">Projects</a></li>
+      </ul>
     </div>
   </footer>
 </body>

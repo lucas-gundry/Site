@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Secure CI/CD for cloud infrastructure · Lucas Gundry</title>
+  <meta name="description" content="Terraform for AWS run from GitHub Actions through OIDC with no stored keys, a read-only plan role for pull requests proven unable to write, and state encrypted with a customer-managed KMS key. Personal lab project.">
+  <meta name="author" content="Lucas Gundry">
+  <meta name="theme-color" content="#0b1a2e">
+  <link rel="canonical" href="https://lucasgundry.com/projects/cloud-infrastructure-pipeline/">
+  <meta property="og:title" content="Secure CI/CD for cloud infrastructure · Lucas Gundry">
+  <meta property="og:description" content="Terraform for AWS run from GitHub Actions through OIDC with no stored keys, a read-only plan role for pull requests proven unable to write, and state encrypted with a customer-managed KMS key. Personal lab project.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lucas Gundry">
+  <meta property="og:url" content="https://lucasgundry.com/projects/cloud-infrastructure-pipeline/">
+  <meta property="og:image" content="https://lucasgundry.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lucas Gundry, Security Engineer: AI security, automation and enterprise defense.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Secure CI/CD for cloud infrastructure · Lucas Gundry">
+  <meta name="twitter:description" content="Terraform for AWS run from GitHub Actions through OIDC with no stored keys, a read-only plan role for pull requests proven unable to write, and state encrypted with a customer-managed KMS key. Personal lab project.">
+  <meta name="twitter:image" content="https://lucasgundry.com/assets/og-image.png">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">LG</span><span class="brand-name">Lucas Gundry</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/experience/">Experience</a>
+        <a href="/projects/" aria-current="page">Projects</a>
+        <a href="/about/">About</a>
+        <a class="nav-cta" href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+<a class="back" href="/projects/">&larr; All projects</a>
+    <span class="eyebrow"><span class="tag-lab">Personal lab project</span>Cloud security · CI/CD</span>
+    <h1>Secure CI/CD for cloud infrastructure</h1>
+    <p class="meta">AWS IAM · Terraform · GitHub Actions OIDC · S3 state with KMS</p>
+    <div class="shows"><p><strong>What this demonstrates:</strong> treating the deployment pipeline as an attack surface. No long-lived cloud keys, a pull request can only ever reach a read-only role, encrypted state, and a negative test that proves the read-only role really can't write.</p><p class="lab-note">Personal lab project, built on my own time: a fictional company, real systems and my own test traffic. Not employer work.</p></div>
+
+    <div class="callout"><p><strong>In short:</strong> my lab's AWS infrastructure is Terraform in GitHub. Every pull request runs <code>terraform plan</code> through OIDC with short-lived credentials and a role that can read and nothing else. Changing AWS needs a role that only reviewed, merged code can assume. I tested the read-only role by asking AWS whether it could write, and it can't.</p></div>
+
+    <h2>Why it matters</h2>
+    <p>CI pipelines are a common path into cloud accounts. Long-lived access keys in CI secrets can leak, and anyone who can open a pull request controls what the workflow runs. If that workflow holds a powerful role, a malicious pull request holds it too.</p>
+
+    <h2>What I built</h2>
+    <ul>
+      <li><strong>No stored keys.</strong> GitHub Actions requests a short-lived OIDC token for each run and exchanges it for AWS credentials that expire within about an hour. No AWS keys are kept in GitHub.</li>
+      <li><strong>Two roles, split by trust.</strong> A plan role for pull requests and the main branch, and an apply role that only the main branch can assume. Unreviewed code never gets near anything that can change AWS.</li>
+      <li><strong>Exact trust conditions.</strong> Each role's trust policy matches the audience and an exact subject, with no wildcards. The subject uses the repository's permanent numeric ID, not its name, so a deleted and re-created repository with the same name can't take over the roles.</li>
+      <li><strong>A read-only plan role.</strong> It can read its own state file and the IAM configuration it manages, by exact resource. Its only write is the lock file Terraform needs.</li>
+      <li><strong>Encrypted, locked state.</strong> State lives in S3, encrypted with a customer-managed KMS key and locked during runs.</li>
+      <li><strong>A hardened workflow.</strong> The plan workflow runs format, validate and plan on pull requests, never applies, and uses the safe pull request trigger. Every third-party action is pinned to a full commit hash. (In the lab's main repository, Checkov also scans all Terraform on every pull request.)</li>
+    </ul>
+
+    <h2>How I validated it</h2>
+    <p>I asked the IAM policy simulator what the plan role could do, without making any real changes:</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Action tested</th><th scope="col">Result</th></tr></thead>
+      <tbody>
+        <tr><td>Create a role, attach or write a role policy</td><td>Denied</td></tr>
+        <tr><td>Read a secret from Secrets Manager</td><td>Denied</td></tr>
+        <tr><td>Write or delete the state file</td><td>Denied</td></tr>
+        <tr><td>Write the lock file (the control case)</td><td>Allowed</td></tr>
+      </tbody>
+    </table></div>
+    <p>The control case matters: without one thing that should be allowed, a wall of denials could just mean the test was broken.</p>
+
+    <h2>Limits and what I'd do next</h2>
+    <ul>
+      <li>Applies are deliberately manual for now: I review a saved plan and apply it myself. The apply role exists but has no permissions yet.</li>
+      <li>A pull request run could hold the state lock and block the next plan. That's a nuisance, not a breach, and it's documented.</li>
+      <li>Next: a bucket policy that refuses unencrypted writes, and moving reviewed applies into the pipeline.</li>
+    </ul>
+    <p>Related: <a href="/projects/okta-terraform-sigma/">the identity provider managed the same way</a>.</p>
+    <aside class="article-cta" aria-label="About the author">
+      <p><strong>Lucas Gundry</strong> is a security engineer with 10+ years of combined IT and cybersecurity experience, working across detection engineering, cloud and endpoint security, identity and AI-assisted security automation.</p>
+      <p class="btn-row"><a class="btn btn-primary" href="/contact/">Contact Lucas</a><a class="btn btn-outline" href="/experience/">Professional experience</a></p>
+    </aside>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Lucas Gundry</strong> · Security Engineer · California</p>
+      <ul class="footer-links">
+        <li><a href="mailto:lucas@lucasgundry.com">lucas@lucasgundry.com</a></li>
+        <li><a href="https://www.linkedin.com/in/lgundry/">LinkedIn</a></li>
+        <li><a href="https://github.com/lucas-gundry">GitHub</a></li>
+        <li><a href="/experience/">Experience</a></li>
+        <li><a href="/projects/">Projects</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

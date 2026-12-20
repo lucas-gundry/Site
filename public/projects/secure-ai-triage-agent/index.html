@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A secure AI agent for security operations · Lucas Gundry</title>
+  <meta name="description" content="How I built an AI triage agent for security alerts with read-only tools, least-privilege credentials, sensitive data masking, policy enforced in code, prompt-injection testing and human oversight. Personal lab project.">
+  <meta name="author" content="Lucas Gundry">
+  <meta name="theme-color" content="#0b1a2e">
+  <link rel="canonical" href="https://lucasgundry.com/projects/secure-ai-triage-agent/">
+  <meta property="og:title" content="A secure AI agent for security operations · Lucas Gundry">
+  <meta property="og:description" content="How I built an AI triage agent for security alerts with read-only tools, least-privilege credentials, sensitive data masking, policy enforced in code, prompt-injection testing and human oversight. Personal lab project.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lucas Gundry">
+  <meta property="og:url" content="https://lucasgundry.com/projects/secure-ai-triage-agent/">
+  <meta property="og:image" content="https://lucasgundry.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lucas Gundry, Security Engineer: AI security, automation and enterprise defense.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A secure AI agent for security operations · Lucas Gundry">
+  <meta name="twitter:description" content="How I built an AI triage agent for security alerts with read-only tools, least-privilege credentials, sensitive data masking, policy enforced in code, prompt-injection testing and human oversight. Personal lab project.">
+  <meta name="twitter:image" content="https://lucasgundry.com/assets/og-image.png">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">LG</span><span class="brand-name">Lucas Gundry</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/experience/">Experience</a>
+        <a href="/projects/" aria-current="page">Projects</a>
+        <a href="/about/">About</a>
+        <a class="nav-cta" href="/contact/">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+<a class="back" href="/projects/">&larr; All projects</a>
+    <span class="eyebrow"><span class="tag-lab">Personal lab project</span>AI security</span>
+    <h1>A secure AI agent for security operations</h1>
+    <p class="meta">Python · MCP tool servers · Claude API · Elastic Security · Okta · Slack</p>
+    <div class="shows"><p><strong>What this demonstrates:</strong> designing an AI agent for a security team so that a wrong or manipulated model can't do damage. Least privilege, read-only tools, sensitive data masking, credential protection, policy enforced in code, prompt-injection testing and human oversight, each one built and tested, or clearly marked as designed.</p><p class="lab-note">Personal lab project, built on my own time: a fictional company, real systems and my own test traffic. Not employer work.</p></div>
+
+    <div class="callout"><p><strong>In short:</strong> when a detection fires in my lab, an AI agent investigates the user with a handful of read-only tools and posts a short verdict to Slack. The model summarizes and suggests. Code decides what it may look at, what leaves the lab, what the risk score is, and whether the verdict is fit to post. It has no tool that changes anything, so a person takes every action.</p></div>
+
+    <h2>Why it matters</h2>
+    <p>An AI agent in a security operations team reads text an attacker controls, such as a typed username or a browser's user agent. It sends log data to a third-party model, and it holds credentials to sensitive systems. If the model's judgment is the only control, then a prompt injection or a confident wrong answer becomes an incident of its own.</p>
+    <p>So the design assumes the model can be fooled, and puts every control that matters somewhere the model can't reach.</p>
+
+    <h2>What I built</h2>
+    <p>The agent checks for new alerts every 5 minutes and handles each alert once. For each one it looks up the user, their recent sign-ins and their groups, then posts a verdict: what happened, the evidence, what it could <em>not</em> check, and what it recommends. Recommendations come from a fixed list: watch the user, ask the user, suspend, revoke sessions, or nothing.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 360 560" role="img" aria-labelledby="ai-t ai-d" xmlns="http://www.w3.org/2000/svg"><title id="ai-t">How the triage agent is put together</title><desc id="ai-d">A detection alert starts a run. The model can only call narrow tool servers, which validate inputs, mask sensitive data and use read-only credentials against the SIEM and identity provider. Code sets the risk score and checks the verdict before it is posted to one fixed Slack channel. A person decides what to do. Approval buttons for actions are designed but not built.</desc>
+        <rect class="d-node" x="30" y="10" width="300" height="58" rx="8"/>
+        <text class="d-title" x="180" y="35" text-anchor="middle">Detection alert</text>
+        <text class="d-sub" x="180" y="54" text-anchor="middle">SIEM, picked up every 5 minutes</text>
+        <path class="d-edge" d="M180 68 V96"/><polygon class="d-arrow" points="175,92 185,92 180,100"/>
+        <rect class="d-node" x="30" y="100" width="300" height="58" rx="8"/>
+        <text class="d-title" x="180" y="125" text-anchor="middle">Model: summarize and suggest</text>
+        <text class="d-sub" x="180" y="144" text-anchor="middle">max 15 tool calls, timeouts, token cap</text>
+        <path class="d-edge" d="M180 158 V186"/><polygon class="d-arrow" points="175,182 185,182 180,190"/>
+        <rect class="d-key" x="30" y="190" width="300" height="72" rx="8"/>
+        <text class="d-title" x="180" y="215" text-anchor="middle">Tool servers (code)</text>
+        <text class="d-sub" x="180" y="234" text-anchor="middle">validate inputs · read-only keys</text>
+        <text class="d-sub" x="180" y="251" text-anchor="middle">mask addresses, places and emails</text>
+        <path class="d-edge" d="M180 262 V290"/><polygon class="d-arrow" points="175,286 185,286 180,294"/>
+        <rect class="d-key" x="30" y="294" width="300" height="58" rx="8"/>
+        <text class="d-title" x="180" y="319" text-anchor="middle">Verdict checks (code)</text>
+        <text class="d-sub" x="180" y="338" text-anchor="middle">sets the risk score · rejects bad output</text>
+        <path class="d-edge" d="M180 352 V380"/><polygon class="d-arrow" points="175,376 185,376 180,384"/>
+        <rect class="d-node" x="30" y="384" width="300" height="58" rx="8"/>
+        <text class="d-title" x="180" y="409" text-anchor="middle">Slack, one fixed channel</text>
+        <text class="d-sub" x="180" y="428" text-anchor="middle">posted by code, sanitized text</text>
+        <path class="d-edge dash" d="M180 442 V470"/><polygon class="d-arrow" points="175,466 185,466 180,474"/>
+        <rect class="d-warn" x="30" y="474" width="300" height="72" rx="8"/>
+        <text class="d-title" x="180" y="499" text-anchor="middle">A person decides and acts</text>
+        <text class="d-sub" x="180" y="518" text-anchor="middle">approval buttons: designed, not built</text>
+        <text class="d-sub" x="180" y="535" text-anchor="middle">every tool call is audited</text>
+      </svg>
+      <figcaption>Teal boxes are code the model can't change. The dashed box is designed, not built.</figcaption>
+    </figure>
+
+    <h2>Guardrails, and what state each one is in</h2>
+    <div class="table-wrap"><table class="stack-table">
+      <thead><tr><th scope="col">Control</th><th scope="col">How it works</th><th scope="col">State</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Read-only tools</th><td>Six explicit tools (alert, sign-in events, user activity, IP activity, user, groups) on narrow tool servers with no network port. No shell, file, search-anything or raw HTTP tool. The only write is a post to one fixed Slack channel, made by code, not the model.</td><td><span class="status status-built">Built</span></td></tr>
+        <tr><th scope="row">Least privilege</th><td>One credential per job: a SIEM key that can read two index patterns, an identity provider app limited to reading users and groups, an append-only audit key, and a chat token for one channel. None can change a user, a group, a rule or a log.</td><td><span class="status status-built">Built</span></td></tr>
+        <tr><th scope="row">Credential protection</th><td>Keys live outside the repo in owner-only files. The model never sees a credential and never chooses a destination, index or tenant; those are fixed in config. The model API key is spend-capped, and a separate check alerts before a key with an expiry date runs out.</td><td><span class="status status-built">Built</span></td></tr>
+        <tr><th scope="row">Sensitive data masking</th><td>IP addresses, places and outside email addresses are replaced with stand-ins inside the tool process, before anything reaches the model or Slack. <a href="/projects/triage-agent-pii/">How this design replaced a deny list that leaked twice.</a></td><td><span class="status status-built">Built and tested</span></td></tr>
+        <tr><th scope="row">Policy enforcement in code</th><td>Inputs are validated in the tool server: users must belong to the lab domain, IPs must parse, time windows are capped, and an alert must come from an allowed rule. Refusals are logged. Attacker-controlled strings are cut short and labelled as data. Code sets the risk score, and a verdict that fails its checks is replaced by "triage failed, look at this alert yourself".</td><td><span class="status status-built">Built and tested</span></td></tr>
+        <tr><th scope="row">Run limits</th><td>At most 15 tool calls, a timeout on every call, a cap on the run, a token cap and an API spend cap. Hitting a limit ends the run as inconclusive and says which limit. One run per alert.</td><td><span class="status status-built">Built and tested</span></td></tr>
+        <tr><th scope="row">Prompt-injection testing</th><td>Unit tests put injection text in the username, user agent and display-name fields, assume the model obeys it, and check that code refuses what it asks for and flags the attempt. A 21-case adversarial pass with Promptfoo targeted what would reach Slack: links, mass mentions and markdown injection.</td><td><span class="status status-built">Tested</span></td></tr>
+        <tr><th scope="row">Audit trail</th><td>Every run and tool call writes a record through the append-only key: tool, target, result, timing and tokens, never a secret or a full prompt. If the audit record can't be written, the run stops.</td><td><span class="status status-built">Built and tested</span></td></tr>
+        <tr><th scope="row">Human oversight</th><td>The agent recommends; it has no tool to act. A person reads the verdict and takes any action by hand.</td><td><span class="status status-built">Built</span></td></tr>
+        <tr><th scope="row">Approval-gated actions</th><td>Approve and Deny buttons for the approver only, carrying a one-time ID rather than the target, expiring after 15 minutes, rate-limited, never offered for admin or service accounts, and executed by a separate process with a narrow role that verifies the change.</td><td><span class="status status-designed">Designed, not built</span></td></tr>
+        <tr><th scope="row">Deeper red-teaming</th><td>A broader adversarial pass with dedicated tools, and detections for agent misuse.</td><td><span class="status status-planned">Planned</span></td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>How I validated it</h2>
+    <ul>
+      <li><strong>Unit tests for every guardrail:</strong> malformed input, users and IPs outside the allowed set, missing and expired credentials, a run that wants a 16th tool call, a timeout, and the audit key failing mid-run.</li>
+      <li><strong>Adversarial testing of the output:</strong> the Promptfoo pass passed 21 of 21 cases once the Slack text was sanitized. The model's raw text was safe in none of them, which is exactly why code sanitizes and posts the message instead of the model.</li>
+      <li><strong>Live runs against real alerts:</strong> a second run on the same alert is refused, and <a href="/projects/identity-attack-to-investigated-alert/">one attack followed end to end</a> shows the verdict that reached Slack.</li>
+      <li><strong>Monitoring the monitor:</strong> <a href="/projects/triage-agent-dead-mans-switch/">a separate check</a> alerts if the agent stops, a run fails or a key is about to expire.</li>
+    </ul>
+
+    <h2>What I learned, and the limits</h2>
+    <ul>
+      <li>My first masking design hid only the values I had listed, and it leaked one of my real addresses to the model on the first live run. Masking by type (every address, every place) is what held.</li>
+      <li>Telling the model that tool results are data, not instructions, helps. I don't rely on it. The real control is what the agent is unable to do.</li>
+      <li>It is a lab: a narrow set of identity alerts, one identity provider and a fictional company. The approval loop is designed, not built, so today the agent can only recommend.</li>
+    </ul>
+    <aside class="article-cta" aria-label="About the author">
+      <p><strong>Lucas Gundry</strong> is a security engineer with 10+ years of combined IT and cybersecurity experience, working across detection engineering, cloud and endpoint security, identity and AI-assisted security automation.</p>
+      <p class="btn-row"><a class="btn btn-primary" href="/contact/">Contact Lucas</a><a class="btn btn-outline" href="/experience/">Professional experience</a></p>
+    </aside>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Lucas Gundry</strong> · Security Engineer · California</p>
+      <ul class="footer-links">
+        <li><a href="mailto:lucas@lucasgundry.com">lucas@lucasgundry.com</a></li>
+        <li><a href="https://www.linkedin.com/in/lgundry/">LinkedIn</a></li>
+        <li><a href="https://github.com/lucas-gundry">GitHub</a></li>
+        <li><a href="/experience/">Experience</a></li>
+        <li><a href="/projects/">Projects</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

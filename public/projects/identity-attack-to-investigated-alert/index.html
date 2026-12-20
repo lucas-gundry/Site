@@ -5,31 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>From identity attack to investigated alert · Lucas Gundry</title>
   <meta name="description" content="One password-guessing attempt against a fake employee in Okta, followed end to end: ingested into Elastic, detected, triaged by an AI agent with personal data replaced by stand-ins, and posted to Slack. Six steps ran live; the approval step is designed, not built.">
+  <meta name="author" content="Lucas Gundry">
+  <meta name="theme-color" content="#0b1a2e">
+  <link rel="canonical" href="https://lucasgundry.com/projects/identity-attack-to-investigated-alert/">
   <meta property="og:title" content="From identity attack to investigated alert · Lucas Gundry">
   <meta property="og:description" content="One password-guessing attempt against a fake employee in Okta, followed end to end: ingested into Elastic, detected, triaged by an AI agent with personal data replaced by stand-ins, and posted to Slack. Six steps ran live; the approval step is designed, not built.">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lucas Gundry">
+  <meta property="og:url" content="https://lucasgundry.com/projects/identity-attack-to-investigated-alert/">
+  <meta property="og:image" content="https://lucasgundry.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lucas Gundry, Security Engineer: AI security, automation and enterprise defense.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="From identity attack to investigated alert · Lucas Gundry">
+  <meta name="twitter:description" content="One password-guessing attempt against a fake employee in Okta, followed end to end: ingested into Elastic, detected, triaged by an AI agent with personal data replaced by stand-ins, and posted to Slack. Six steps ran live; the approval step is designed, not built.">
+  <meta name="twitter:image" content="https://lucasgundry.com/assets/og-image.png">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="/">Lucas Gundry<span>.</span></a>
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">LG</span><span class="brand-name">Lucas Gundry</span></a>
       <nav class="site-nav" aria-label="Main">
-        <a href="/">Home</a>
+        <a href="/experience/">Experience</a>
         <a href="/projects/" aria-current="page">Projects</a>
         <a href="/about/">About</a>
-        <a href="/contact/">Contact</a>
+        <a class="nav-cta" href="/contact/">Contact</a>
       </nav>
     </div>
   </header>
   <main id="main" class="wrap">
 <a class="back" href="/projects/">&larr; All projects</a>
-    <span class="eyebrow">End-to-end walkthrough</span>
+    <span class="eyebrow"><span class="tag-lab">Personal lab project</span>End-to-end walkthrough</span>
     <h1>From identity attack to investigated alert</h1>
     <p class="meta">Okta · Elastic Security · Python · Claude API · Slack</p>
-    <div class="shows"><p><strong>What this demonstrates:</strong> one alert followed through every stage I built: identity telemetry, detection, AI-assisted triage with personal data kept out, and a clear line between what the agent may do and what a person decides. Six of the seven steps ran live in one test; the last is designed but not built, and this page says so.</p><p class="lab-note">Homelab project: a fake company, real systems, my own test traffic.</p></div>
+    <div class="shows"><p><strong>What this demonstrates:</strong> one alert followed through every stage I built: identity telemetry, detection, AI-assisted triage with personal data kept out, and a clear line between what the agent may do and what a person decides. Six of the seven steps ran live in one test; the last is designed but not built, and this page says so.</p><p class="lab-note">Personal lab project, built on my own time: a fictional company, real systems and my own test traffic. Not employer work.</p></div>
 
     <h2>The test</h2>
     <p>On October 28 I played the attacker against my own lab and its company, Bionic Footwear (fictional). From one private browser window I tried to sign in once with a made-up outside email address, then entered a wrong password five times for a fake employee. Then I watched what each part of the lab did with it, without touching anything until the verdict was in Slack.</p>
@@ -168,11 +181,21 @@ unsuspend stays manual</pre>
       <li><a href="/projects/triage-agent-pii/">Keeping personal data out of an AI triage agent</a> (step 5)</li>
       <li><a href="/projects/triage-agent-dead-mans-switch/">Knowing when the triage agent stops</a> (step 4's timer)</li>
     </ul>
+    <aside class="article-cta" aria-label="About the author">
+      <p><strong>Lucas Gundry</strong> is a security engineer with 10+ years of combined IT and cybersecurity experience, working across detection engineering, cloud and endpoint security, identity and AI-assisted security automation.</p>
+      <p class="btn-row"><a class="btn btn-primary" href="/contact/">Contact Lucas</a><a class="btn btn-outline" href="/experience/">Professional experience</a></p>
+    </aside>
   </main>
   <footer class="site-footer">
-    <div class="wrap">
-      <span>&copy; 2026 Lucas Gundry</span>
-      <a href="mailto:lucas@lucasgundry.com">lucas@lucasgundry.com</a>
+    <div class="container footer-inner">
+      <p><strong>Lucas Gundry</strong> · Security Engineer · California</p>
+      <ul class="footer-links">
+        <li><a href="mailto:lucas@lucasgundry.com">lucas@lucasgundry.com</a></li>
+        <li><a href="https://www.linkedin.com/in/lgundry/">LinkedIn</a></li>
+        <li><a href="https://github.com/lucas-gundry">GitHub</a></li>
+        <li><a href="/experience/">Experience</a></li>
+        <li><a href="/projects/">Projects</a></li>
+      </ul>
     </div>
   </footer>
 </body>

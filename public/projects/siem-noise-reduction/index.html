@@ -4,48 +4,71 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cutting SIEM noise without losing coverage · Lucas Gundry</title>
-  <meta name="description" content="As lead for SOC detection and response, I reworked SIEM detections and correlation logic, reducing alert volume by about 30% while keeping useful coverage.">
+  <meta name="description" content="Professional case study: as technical lead for a security operations team, reworking SIEM detections and correlation logic to cut alert noise by nearly a third while keeping useful coverage.">
+  <meta name="author" content="Lucas Gundry">
+  <meta name="theme-color" content="#0b1a2e">
+  <link rel="canonical" href="https://lucasgundry.com/projects/siem-noise-reduction/">
   <meta property="og:title" content="Cutting SIEM noise without losing coverage · Lucas Gundry">
-  <meta property="og:description" content="As lead for SOC detection and response, I reworked SIEM detections and correlation logic, reducing alert volume by about 30% while keeping useful coverage.">
+  <meta property="og:description" content="Professional case study: as technical lead for a security operations team, reworking SIEM detections and correlation logic to cut alert noise by nearly a third while keeping useful coverage.">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lucas Gundry">
+  <meta property="og:url" content="https://lucasgundry.com/projects/siem-noise-reduction/">
+  <meta property="og:image" content="https://lucasgundry.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lucas Gundry, Security Engineer: AI security, automation and enterprise defense.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cutting SIEM noise without losing coverage · Lucas Gundry">
+  <meta name="twitter:description" content="Professional case study: as technical lead for a security operations team, reworking SIEM detections and correlation logic to cut alert noise by nearly a third while keeping useful coverage.">
+  <meta name="twitter:image" content="https://lucasgundry.com/assets/og-image.png">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="/">Lucas Gundry<span>.</span></a>
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">LG</span><span class="brand-name">Lucas Gundry</span></a>
       <nav class="site-nav" aria-label="Main">
-        <a href="/">Home</a>
+        <a href="/experience/">Experience</a>
         <a href="/projects/" aria-current="page">Projects</a>
         <a href="/about/">About</a>
-        <a href="/contact/">Contact</a>
+        <a class="nav-cta" href="/contact/">Contact</a>
       </nav>
     </div>
   </header>
   <main id="main" class="wrap">
 <a class="back" href="/projects/">&larr; All projects</a>
-    <span class="eyebrow">Professional work · detection engineering</span>
+    <span class="eyebrow"><span class="tag-pro">Professional work</span>Detection tuning</span>
     <h1>Cutting SIEM noise without losing coverage</h1>
     <p class="meta">Elastic · Sumo Logic</p>
     <div class="shows"><p>Professional work at a previous employer. The employer and internal details are left out.</p></div>
 
-    <p class="lede">As lead for SOC detection and response, I reworked SIEM detections and correlation logic, reducing alert volume by about 30% while keeping useful coverage and giving responders more context.</p>
+    <p class="lede">As technical lead for the security operations team, I reworked SIEM detections and correlation logic, cutting alert noise by nearly a third while keeping useful coverage and giving responders more context.</p>
 
     <h2>Approach</h2>
-    <p>I found the noisiest rules through dashboards, starting with the highest volumes. Many of those alerts were false positives from the normal course of work, so I correlated them with normal work. I reduced the built-in rules that over-alerted. For detections that hadn't fired in 90 days, I found a way to test them, firing them intentionally where that was possible. I measured the change month over month on dashboards, by alert type and count.</p>
+    <p>I found the noisiest rules through dashboards, starting with the highest volumes. Many of those alerts were false positives from the normal course of work, so I correlated them with that normal activity and tuned the built-in rules that over-alerted. For detections that rarely fired, I found ways to test them, triggering them on purpose where that was possible, so quiet didn't just mean broken. I measured the change month over month on dashboards, by alert type and count, while continuing to add and refine log sources.</p>
 
     <h2>Limit</h2>
-    <p>The 30% is alert volume. It isn't a measure of detection quality on its own.</p>
+    <p>The reduction is in alert volume. It isn't a measure of detection quality on its own, which is why I tested quiet rules rather than assuming they worked.</p>
 
     <h2>Related lab work</h2>
     <p><a href="/projects/okta-terraform-sigma/">A detection tested for when it should fire and when it shouldn't</a>, and <a href="/projects/mfa-fatigue-detection/">checking test data against real events before turning a rule on</a>.</p>
+    <aside class="article-cta" aria-label="About the author">
+      <p><strong>Lucas Gundry</strong> is a security engineer with 10+ years of combined IT and cybersecurity experience, working across detection engineering, cloud and endpoint security, identity and AI-assisted security automation.</p>
+      <p class="btn-row"><a class="btn btn-primary" href="/contact/">Contact Lucas</a><a class="btn btn-outline" href="/experience/">Professional experience</a></p>
+    </aside>
   </main>
   <footer class="site-footer">
-    <div class="wrap">
-      <span>&copy; 2026 Lucas Gundry</span>
-      <a href="mailto:lucas@lucasgundry.com">lucas@lucasgundry.com</a>
+    <div class="container footer-inner">
+      <p><strong>Lucas Gundry</strong> · Security Engineer · California</p>
+      <ul class="footer-links">
+        <li><a href="mailto:lucas@lucasgundry.com">lucas@lucasgundry.com</a></li>
+        <li><a href="https://www.linkedin.com/in/lgundry/">LinkedIn</a></li>
+        <li><a href="https://github.com/lucas-gundry">GitHub</a></li>
+        <li><a href="/experience/">Experience</a></li>
+        <li><a href="/projects/">Projects</a></li>
+      </ul>
     </div>
   </footer>
 </body>

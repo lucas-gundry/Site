@@ -4,32 +4,45 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Knowing when the triage agent stops · Lucas Gundry</title>
-  <meta name="description" content="A dead man's switch for my AI triage agent: a separate read-only check that alerts when the agent stops ticking, when a tick fails, or before a key expires, and also when the check itself goes quiet.">
+  <meta name="description" content="A dead man&#x27;s switch for my AI triage agent: a separate read-only check that alerts when the agent stops ticking, when a tick fails, or before a key expires, and also when the check itself goes quiet.">
+  <meta name="author" content="Lucas Gundry">
+  <meta name="theme-color" content="#0b1a2e">
+  <link rel="canonical" href="https://lucasgundry.com/projects/triage-agent-dead-mans-switch/">
   <meta property="og:title" content="Knowing when the triage agent stops · Lucas Gundry">
-  <meta property="og:description" content="A dead man's switch for my AI triage agent: a separate read-only check that alerts when the agent stops ticking, when a tick fails, or before a key expires, and also when the check itself goes quiet.">
+  <meta property="og:description" content="A dead man&#x27;s switch for my AI triage agent: a separate read-only check that alerts when the agent stops ticking, when a tick fails, or before a key expires, and also when the check itself goes quiet.">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lucas Gundry">
+  <meta property="og:url" content="https://lucasgundry.com/projects/triage-agent-dead-mans-switch/">
+  <meta property="og:image" content="https://lucasgundry.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lucas Gundry, Security Engineer: AI security, automation and enterprise defense.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Knowing when the triage agent stops · Lucas Gundry">
+  <meta name="twitter:description" content="A dead man&#x27;s switch for my AI triage agent: a separate read-only check that alerts when the agent stops ticking, when a tick fails, or before a key expires, and also when the check itself goes quiet.">
+  <meta name="twitter:image" content="https://lucasgundry.com/assets/og-image.png">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="/">Lucas Gundry<span>.</span></a>
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">LG</span><span class="brand-name">Lucas Gundry</span></a>
       <nav class="site-nav" aria-label="Main">
-        <a href="/">Home</a>
+        <a href="/experience/">Experience</a>
         <a href="/projects/" aria-current="page">Projects</a>
         <a href="/about/">About</a>
-        <a href="/contact/">Contact</a>
+        <a class="nav-cta" href="/contact/">Contact</a>
       </nav>
     </div>
   </header>
   <main id="main" class="wrap">
 <a class="back" href="/projects/">&larr; All projects</a>
-    <span class="eyebrow">Monitoring · reliability</span>
+    <span class="eyebrow"><span class="tag-lab">Personal lab project</span>Monitoring · reliability</span>
     <h1>Knowing when the triage agent stops</h1>
     <p class="meta">systemd · Elastic · healthchecks.io · Python · Bash</p>
-    <div class="shows"><p><strong>What this demonstrates:</strong> Monitoring the monitoring. A least-privilege check catches a stopped agent, a failed run and an expiring key, and an outside dead man's switch covers the case where nothing reports. I tested each alert path live except one, and the page says which.</p><p class="lab-note">Homelab project: a fake company, real systems, my own test traffic.</p></div>
+    <div class="shows"><p><strong>What this demonstrates:</strong> Monitoring the monitoring. A least-privilege check catches a stopped agent, a failed run and an expiring key, and an outside dead man's switch covers the case where nothing reports. I tested each alert path live except one, and the page says which.</p><p class="lab-note">Personal lab project, built on my own time: a fictional company, real systems and my own test traffic. Not employer work.</p></div>
 
     <div class="callout"><p><strong>In short:</strong> my AI triage agent checks for new alerts every 5 minutes. A separate read-only check confirms it's still ticking, that its last run succeeded, and that none of the three keys it has expiry dates for is about to expire. The check reports to an outside service, which emails me on a failure and also when the check goes quiet. I tested the failure paths live.</p></div>
 
@@ -115,11 +128,21 @@ FAIL status=key_expiring records=3 last_min=2 unit=success key=anthropic_api_key
 
     <h2>What I learned</h2>
     <p>A heartbeat proves something ran. It doesn't prove the next real job will work. Watching the slow failures too, like a key that's about to expire, turns a surprise outage into a reminder a week ahead.</p>
+    <aside class="article-cta" aria-label="About the author">
+      <p><strong>Lucas Gundry</strong> is a security engineer with 10+ years of combined IT and cybersecurity experience, working across detection engineering, cloud and endpoint security, identity and AI-assisted security automation.</p>
+      <p class="btn-row"><a class="btn btn-primary" href="/contact/">Contact Lucas</a><a class="btn btn-outline" href="/experience/">Professional experience</a></p>
+    </aside>
   </main>
   <footer class="site-footer">
-    <div class="wrap">
-      <span>&copy; 2026 Lucas Gundry</span>
-      <a href="mailto:lucas@lucasgundry.com">lucas@lucasgundry.com</a>
+    <div class="container footer-inner">
+      <p><strong>Lucas Gundry</strong> · Security Engineer · California</p>
+      <ul class="footer-links">
+        <li><a href="mailto:lucas@lucasgundry.com">lucas@lucasgundry.com</a></li>
+        <li><a href="https://www.linkedin.com/in/lgundry/">LinkedIn</a></li>
+        <li><a href="https://github.com/lucas-gundry">GitHub</a></li>
+        <li><a href="/experience/">Experience</a></li>
+        <li><a href="/projects/">Projects</a></li>
+      </ul>
     </div>
   </footer>
 </body>

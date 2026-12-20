@@ -5,31 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Keeping personal data out of an AI triage agent · Lucas Gundry</title>
   <meta name="description" content="My AI triage agent sends log data to a hosted model and to Slack. Stand-ins keep real IP addresses, places and outside email addresses out. A deny list leaked twice before I switched.">
+  <meta name="author" content="Lucas Gundry">
+  <meta name="theme-color" content="#0b1a2e">
+  <link rel="canonical" href="https://lucasgundry.com/projects/triage-agent-pii/">
   <meta property="og:title" content="Keeping personal data out of an AI triage agent · Lucas Gundry">
   <meta property="og:description" content="My AI triage agent sends log data to a hosted model and to Slack. Stand-ins keep real IP addresses, places and outside email addresses out. A deny list leaked twice before I switched.">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lucas Gundry">
+  <meta property="og:url" content="https://lucasgundry.com/projects/triage-agent-pii/">
+  <meta property="og:image" content="https://lucasgundry.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lucas Gundry, Security Engineer: AI security, automation and enterprise defense.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Keeping personal data out of an AI triage agent · Lucas Gundry">
+  <meta name="twitter:description" content="My AI triage agent sends log data to a hosted model and to Slack. Stand-ins keep real IP addresses, places and outside email addresses out. A deny list leaked twice before I switched.">
+  <meta name="twitter:image" content="https://lucasgundry.com/assets/og-image.png">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="/">Lucas Gundry<span>.</span></a>
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">LG</span><span class="brand-name">Lucas Gundry</span></a>
       <nav class="site-nav" aria-label="Main">
-        <a href="/">Home</a>
+        <a href="/experience/">Experience</a>
         <a href="/projects/" aria-current="page">Projects</a>
         <a href="/about/">About</a>
-        <a href="/contact/">Contact</a>
+        <a class="nav-cta" href="/contact/">Contact</a>
       </nav>
     </div>
   </header>
   <main id="main" class="wrap">
 <a class="back" href="/projects/">&larr; All projects</a>
-    <span class="eyebrow">AI security · data protection</span>
+    <span class="eyebrow"><span class="tag-lab">Personal lab project</span>AI security · data protection</span>
     <h1>Keeping personal data out of an AI triage agent</h1>
     <p class="meta">Python · MCP tool servers · Claude API · Slack · Elastic · Okta</p>
-    <div class="shows"><p><strong>What this demonstrates:</strong> Handling sensitive data in an AI integration. I designed stand-ins that fail safe for addresses and places, kept real values inside the tool process, and turned two leaks into end-to-end regression tests.</p><p class="lab-note">Homelab project: a fake company, real systems, my own test traffic.</p></div>
+    <div class="shows"><p><strong>What this demonstrates:</strong> Handling sensitive data in an AI integration. I designed stand-ins that fail safe for addresses and places, kept real values inside the tool process, and turned two leaks into end-to-end regression tests.</p><p class="lab-note">Personal lab project, built on my own time: a fictional company, real systems and my own test traffic. Not employer work.</p></div>
 
     <div class="callout"><p><strong>In short:</strong> my triage agent sends log data to a hosted model and posts verdicts to Slack. My first design hid only the values I'd listed, and it leaked twice. I replaced it with stand-ins for every address, place and outside email. I wrote each leak up as a failing test before fixing it.</p></div>
 
@@ -129,11 +142,21 @@
 
     <h2>What I learned</h2>
     <p>Ask "what about a value that's on no list?" before the first live run, not after. Listing what's allowed to leave fails safe. Listing what isn't allowed fails the first time the data has something you didn't think of.</p>
+    <aside class="article-cta" aria-label="About the author">
+      <p><strong>Lucas Gundry</strong> is a security engineer with 10+ years of combined IT and cybersecurity experience, working across detection engineering, cloud and endpoint security, identity and AI-assisted security automation.</p>
+      <p class="btn-row"><a class="btn btn-primary" href="/contact/">Contact Lucas</a><a class="btn btn-outline" href="/experience/">Professional experience</a></p>
+    </aside>
   </main>
   <footer class="site-footer">
-    <div class="wrap">
-      <span>&copy; 2026 Lucas Gundry</span>
-      <a href="mailto:lucas@lucasgundry.com">lucas@lucasgundry.com</a>
+    <div class="container footer-inner">
+      <p><strong>Lucas Gundry</strong> · Security Engineer · California</p>
+      <ul class="footer-links">
+        <li><a href="mailto:lucas@lucasgundry.com">lucas@lucasgundry.com</a></li>
+        <li><a href="https://www.linkedin.com/in/lgundry/">LinkedIn</a></li>
+        <li><a href="https://github.com/lucas-gundry">GitHub</a></li>
+        <li><a href="/experience/">Experience</a></li>
+        <li><a href="/projects/">Projects</a></li>
+      </ul>
     </div>
   </footer>
 </body>

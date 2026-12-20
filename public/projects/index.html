@@ -3,100 +3,167 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Projects · Lucas Gundry</title>
-  <meta name="description" content="Write-ups from my security homelab: keeping personal data out of an AI triage agent, an MFA fatigue detection, monitoring the agent, Okta in Terraform, a log-loss investigation, and read-only monitoring.">
-  <meta property="og:title" content="Projects · Lucas Gundry">
-  <meta property="og:description" content="Write-ups from my security homelab: keeping personal data out of an AI triage agent, an MFA fatigue detection, monitoring the agent, Okta in Terraform, a log-loss investigation, and read-only monitoring.">
+  <title>Projects · Lucas Gundry, Security Engineer</title>
+  <meta name="description" content="Security engineering case studies by Lucas Gundry: a secure AI agent for security operations, detection as code with automated testing, identity and cloud infrastructure as code, and professional SIEM case studies.">
+  <meta name="author" content="Lucas Gundry">
+  <meta name="theme-color" content="#0b1a2e">
+  <link rel="canonical" href="https://lucasgundry.com/projects/">
+  <meta property="og:title" content="Projects · Lucas Gundry, Security Engineer">
+  <meta property="og:description" content="Security engineering case studies by Lucas Gundry: a secure AI agent for security operations, detection as code with automated testing, identity and cloud infrastructure as code, and professional SIEM case studies.">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Lucas Gundry">
+  <meta property="og:url" content="https://lucasgundry.com/projects/">
+  <meta property="og:image" content="https://lucasgundry.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lucas Gundry, Security Engineer: AI security, automation and enterprise defense.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Projects · Lucas Gundry, Security Engineer">
+  <meta name="twitter:description" content="Security engineering case studies by Lucas Gundry: a secure AI agent for security operations, detection as code with automated testing, identity and cloud infrastructure as code, and professional SIEM case studies.">
+  <meta name="twitter:image" content="https://lucasgundry.com/assets/og-image.png">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="/">Lucas Gundry<span>.</span></a>
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">LG</span><span class="brand-name">Lucas Gundry</span></a>
       <nav class="site-nav" aria-label="Main">
-        <a href="/">Home</a>
+        <a href="/experience/">Experience</a>
         <a href="/projects/" aria-current="page">Projects</a>
         <a href="/about/">About</a>
-        <a href="/contact/">Contact</a>
+        <a class="nav-cta" href="/contact/">Contact</a>
       </nav>
     </div>
   </header>
-  <main id="main" class="wrap">
-<h1>Projects</h1>
-    <p class="lede">Each write-up covers the problem, what I built, how I tested it and what I learned. Most of them include something I got wrong.</p>
-    <h2>Professional work</h2>
-    <p>Case studies from my jobs. Employers and internal details are left out.</p>
-    <ul class="cards">
-      <li><a class="card" href="/projects/cloud-siem-noise-and-coverage/">
-        <h3>Making a cloud SIEM quieter, and finding what it couldn't see</h3>
-        <p>About 480 of 1,100 monthly signals removed with narrow, expiring suppressions; missing log sources found; a first cross-system account-takeover detection, shipped behind a review period.</p>
-        <ul class="tags"><li>Professional</li><li>Detection engineering</li><li>Datadog</li><li>AWS</li><li>Okta</li></ul>
-      </a></li>
-      <li><a class="card" href="/projects/siem-noise-reduction/">
-        <h3>Cutting SIEM noise without losing coverage</h3>
-        <p>As lead for SOC detection and response, I reworked SIEM detections and correlation logic, reducing alert volume by about 30%.</p>
-        <ul class="tags"><li>Professional</li><li>Detection tuning</li><li>Elastic</li><li>Sumo Logic</li></ul>
-      </a></li>
-    </ul>
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <span class="kicker">Projects</span>
+        <h1>Projects and case studies</h1>
+        <p class="lede">Each case study covers what I built, why it matters, how it works and how I validated it, including what went wrong. Professional case studies leave out employer names and internal details. Personal lab projects are labelled as such.</p>
+      </div>
+    </div>
 
-    <h2>The lab</h2>
-    <p>Everything runs on one mini PC at home. The story is a fake shoe company that gets attacked. My detections should catch the attack, and the agent helps me investigate it. The agent can read data and suggest what to do. It has no tools that change anything; actions that would need my approval are designed but not built yet.</p>
-    <p>Done so far:</p>
-    <ul>
-      <li>An Okta directory for the fake company, with 30 users in 8 departments and 13 groups, all managed in Terraform.</li>
-      <li>Okta's audit log streams into Elastic. Every hour a separate check confirms each event arrived, matching by event ID.</li>
-      <li>Detections written as code, with test cases that run on every pull request: failed Okta sign-ins, SSH failures and sudo as another user are live. An MFA push fatigue rule is written and tested, but not turned on yet.</li>
-      <li>Nightly snapshots of the SIEM, with a daily check that emails me if a backup fails or the check stops reporting.</li>
-      <li>An AI triage agent that checks for new alerts every 5 minutes, investigates with read-only tools and posts a verdict to Slack. It's capped at 15 tool calls per run. Its tests assume the model obeys injected text, then check that code rejects what it asks for.</li>
-      <li>IP addresses, places and outside email addresses leave the agent's tools as stand-ins. A separate check emails me if the agent stops, a run fails or a key is about to expire.</li>
-    </ul>
+    <section class="section" aria-labelledby="featured">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="featured">Featured engineering projects</h2>
+          <p>Built in my personal lab: a fictional company running on real systems (identity provider, SIEM, cloud account), with my own test traffic. Work states are stated plainly: built, tested, designed or planned.</p>
+        </div>
+        <ul class="project-grid">
+          <li class="feature"><a class="project" href="/projects/secure-ai-triage-agent/">
+            <span class="project-label"><span class="label-lab">Personal lab</span><span class="label-area">AI security</span></span>
+            <h3>A secure AI agent for security operations</h3>
+            <p>An AI triage agent that investigates identity alerts with read-only tools and posts a verdict to Slack. Policy is enforced in code: least-privilege credentials, sensitive data masking, input validation, run limits, an append-only audit trail and prompt-injection tests.</p>
+            <p class="proof-line">Built; checks for new alerts every 5 minutes. Approval-gated actions are designed, not built: today a person takes every action.</p>
+            <p class="stack">Python · MCP tool servers · Claude API · Elastic · Okta · Slack</p>
+            <span class="more">Read the case study &rarr;</span>
+          </a></li>
+          <li><a class="project" href="/projects/mfa-fatigue-detection/">
+            <span class="project-label"><span class="label-lab">Personal lab</span><span class="label-area">Detection as code</span></span>
+            <h3>Detection as code with automated testing</h3>
+            <p>An MFA push-fatigue rule in Sigma with test cases that run in CI on every change. Checking it against one real push showed my test data used the wrong event for a denial.</p>
+            <p class="stack">Sigma · Elastic · GitHub Actions · public code sample</p>
+            <span class="more">Read the case study &rarr;</span>
+          </a></li>
+          <li><a class="project" href="/projects/okta-terraform-sigma/">
+            <span class="project-label"><span class="label-lab">Personal lab</span><span class="label-area">Identity as code</span></span>
+            <h3>Identity security as code</h3>
+            <p>A fictional company's identity provider managed in Terraform from an HR file, its audit log streamed through one read-only scope, and a detection tested for when it should and shouldn't fire.</p>
+            <p class="stack">Okta · Terraform · Elastic · Sigma</p>
+            <span class="more">Read the case study &rarr;</span>
+          </a></li>
+          <li><a class="project" href="/projects/cloud-infrastructure-pipeline/">
+            <span class="project-label"><span class="label-lab">Personal lab</span><span class="label-area">Cloud security</span></span>
+            <h3>Secure CI/CD for cloud infrastructure</h3>
+            <p>Terraform for AWS run by GitHub Actions through OIDC, with no stored keys. Pull requests get a read-only plan role, and a policy simulator test proves that role can't write.</p>
+            <p class="stack">AWS IAM · Terraform · GitHub Actions OIDC · KMS</p>
+            <span class="more">Read the case study &rarr;</span>
+          </a></li>
+          <li><a class="project" href="/projects/identity-attack-to-investigated-alert/">
+            <span class="project-label"><span class="label-lab">Personal lab</span><span class="label-area">Detection &amp; investigation</span></span>
+            <h3>Automated threat detection and investigation</h3>
+            <p>One password-guessing attack followed end to end: identity telemetry, detection, AI triage with personal data masked, and a verdict in Slack. Six steps ran live; the approval step is designed, not built.</p>
+            <p class="stack">Okta · Elastic Security · Python · Slack</p>
+            <span class="more">Read the walkthrough &rarr;</span>
+          </a></li>
+        </ul>
+      </div>
+    </section>
 
-    <h2>Write-ups</h2>
-    <ul class="cards">
-      <li><a class="card" href="/projects/identity-attack-to-investigated-alert/">
-        <h3>From identity attack to investigated alert</h3>
-        <p>One password-guessing test followed end to end: Okta, Elastic, a detection, AI triage with personal data kept out, and a verdict in Slack. Six steps ran live; the approval step is designed, not built.</p>
-        <ul class="tags"><li>End to end</li><li>Okta</li><li>Elastic</li><li>AI triage</li></ul>
-      </a></li>
-      <li><a class="card" href="/projects/triage-agent-pii/">
-        <h3>Keeping personal data out of an AI triage agent</h3>
-        <p>The agent sends log data to a hosted model and to Slack. A deny list leaked twice, so every address, place and outside email now leaves its tools as a stand-in.</p>
-        <ul class="tags"><li>AI security</li><li>Data protection</li><li>Python</li><li>MCP</li></ul>
-      </a></li>
-      <li><a class="card" href="/projects/mfa-fatigue-detection/">
-        <h3>An MFA fatigue detection, and the test data I guessed wrong</h3>
-        <p>A Sigma rule, an Elastic threshold rule and test cases that run in CI. A real push showed Okta logs a denial under a different event than my test data used.</p>
-        <ul class="tags"><li>Detection as code</li><li>Sigma</li><li>Okta</li><li>CI</li></ul>
-      </a></li>
-      <li><a class="card" href="/projects/triage-agent-dead-mans-switch/">
-        <h3>Knowing when the triage agent stops</h3>
-        <p>A separate read-only check that catches a stopped timer, a failed run and a key about to expire, with an outside dead man's switch for when nothing reports at all.</p>
-        <ul class="tags"><li>Monitoring</li><li>systemd</li><li>healthchecks.io</li></ul>
-      </a></li>
-      <li><a class="card" href="/projects/okta-terraform-sigma/">
-        <h3>Okta in Terraform, and a detection I tested both ways</h3>
-        <p>A fake company's Okta directory in Terraform, its audit log in Elastic, and a failed sign-in rule written in Sigma. I tested when it fires and when it stays quiet.</p>
-        <ul class="tags"><li>Okta</li><li>Terraform</li><li>Sigma</li><li>Elastic</li></ul>
-      </a></li>
-      <li><a class="card" href="/projects/event-loss-investigation/">
-        <h3>Missing logs that weren't missing</h3>
-        <p>A log line said security events were being dropped. I built a check to measure it, and the results disproved my own root cause.</p>
-        <ul class="tags"><li>Investigation</li><li>Elastic Agent</li><li>Okta</li></ul>
-      </a></li>
-      <li><a class="card" href="/projects/least-privilege-alerting/">
-        <h3>Read-only monitoring and backup alerts</h3>
-        <p>A monitoring role tested by what it's refused, and backup checks that email me on a failure or when they stop reporting.</p>
-        <ul class="tags"><li>Least privilege</li><li>Monitoring</li><li>systemd</li><li>healthchecks.io</li></ul>
-      </a></li>
-    </ul>
+    <section class="section section-alt" aria-labelledby="professional">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="professional">Professional case studies</h2>
+          <p>Work from my jobs, written without employer names, internal systems or anything that would describe a company's weaknesses.</p>
+        </div>
+        <ul class="project-grid">
+          <li><a class="project" href="/projects/cloud-siem-noise-and-coverage/">
+            <span class="project-label"><span class="label-pro">Professional</span><span class="label-area">Detection engineering</span></span>
+            <h3>A quieter cloud SIEM that still sees what matters</h3>
+            <p>Monthly alert volume cut by over 40% with narrow, expiring suppressions and outcome-based rules; one identity key across cloud, identity and endpoint data; and a first cross-system account-takeover detection, shipped behind a review period.</p>
+            <p class="stack">Cloud SIEM · AWS · identity and endpoint telemetry</p>
+            <span class="more">Read the case study &rarr;</span>
+          </a></li>
+          <li><a class="project" href="/projects/siem-noise-reduction/">
+            <span class="project-label"><span class="label-pro">Professional</span><span class="label-area">Detection tuning</span></span>
+            <h3>Cutting SIEM noise without losing coverage</h3>
+            <p>As technical lead for a security operations team, I reworked SIEM detections and correlation logic, cutting alert noise by nearly a third while keeping useful coverage.</p>
+            <p class="stack">Elastic · Sumo Logic</p>
+            <span class="more">Read the case study &rarr;</span>
+          </a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="more">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="more">More lab write-ups</h2>
+          <p>Deeper dives into the agent's data protection, monitoring and least-privilege design. All personal lab projects.</p>
+        </div>
+        <ul class="project-grid">
+          <li><a class="project" href="/projects/triage-agent-pii/">
+            <span class="project-label"><span class="label-lab">Personal lab</span><span class="label-area">AI data protection</span></span>
+            <h3>Keeping personal data out of an AI triage agent</h3>
+            <p>A deny list leaked twice, so every address, place and outside email now leaves the agent's tools as a stand-in. Both leaks became regression tests.</p>
+            <span class="more">Read &rarr;</span>
+          </a></li>
+          <li><a class="project" href="/projects/triage-agent-dead-mans-switch/">
+            <span class="project-label"><span class="label-lab">Personal lab</span><span class="label-area">Monitoring</span></span>
+            <h3>Knowing when the triage agent stops</h3>
+            <p>A separate read-only check catches a stopped timer, a failed run and a key about to expire, with an outside dead man's switch for when nothing reports.</p>
+            <span class="more">Read &rarr;</span>
+          </a></li>
+          <li><a class="project" href="/projects/least-privilege-alerting/">
+            <span class="project-label"><span class="label-lab">Personal lab</span><span class="label-area">Least privilege</span></span>
+            <h3>Read-only monitoring and backup alerts</h3>
+            <p>A monitoring role tested by what it's refused, and backup checks that alert on a failure or when they stop reporting.</p>
+            <span class="more">Read &rarr;</span>
+          </a></li>
+          <li><a class="project" href="/projects/event-loss-investigation/">
+            <span class="project-label"><span class="label-lab">Personal lab</span><span class="label-area">Investigation</span></span>
+            <h3>Missing logs that weren't missing</h3>
+            <p>A log line said security events were being dropped. I built a check to measure it, and the results disproved my own root cause.</p>
+            <span class="more">Read &rarr;</span>
+          </a></li>
+        </ul>
+        <p class="section-foot">Code sample: <a href="https://github.com/lucas-gundry/okta-mfa-fatigue-detection">okta-mfa-fatigue-detection</a> on GitHub, with the rule, its test cases, a standalone runner and CI.</p>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
-    <div class="wrap">
-      <span>&copy; 2026 Lucas Gundry</span>
-      <a href="mailto:lucas@lucasgundry.com">lucas@lucasgundry.com</a>
+    <div class="container footer-inner">
+      <p><strong>Lucas Gundry</strong> · Security Engineer · California</p>
+      <ul class="footer-links">
+        <li><a href="mailto:lucas@lucasgundry.com">lucas@lucasgundry.com</a></li>
+        <li><a href="https://www.linkedin.com/in/lgundry/">LinkedIn</a></li>
+        <li><a href="https://github.com/lucas-gundry">GitHub</a></li>
+        <li><a href="/experience/">Experience</a></li>
+        <li><a href="/projects/">Projects</a></li>
+      </ul>
     </div>
   </footer>
 </body>
